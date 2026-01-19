@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kisah Kita</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #e8e8e8;
+            min-height: 100vh;
+            line-height: 1.8;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            padding: 60px 30px;
+        }
+
+        .music-player {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 20px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            z-index: 1000;
+        }
+
+        .music-btn {
+            background: none;
+            border: none;
+            color: #ff6b9d;
+            font-size: 24px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .music-title {
+            color: #fff;
+            font-size: 14px;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.8em;
+            font-weight: 400;
+            letter-spacing: 2px;
+            color: #fff;
+        }
+
+        p {
+            line-height: 2;
+            font-size: 1.1em;
+            margin-bottom: 25px;
+            text-align: left;
+            color: #d4d4d4;
+        }
+
+        .highlight {
+            color: #ff6b9d;
+            font-weight: 500;
+            font-style: italic;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 50px;
+            text-decoration: none;
+            color: #ff6b9d;
+            border: 2px solid #ff6b9d;
+            padding: 12px 30px;
+            border-radius: 30px;
+            transition: all 0.3s;
+            font-family: 'Segoe UI', sans-serif;
+            font-weight: 500;
+        }
+
+        .back:hover {
+            background: #ff6b9d;
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 157, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 20px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            p {
+                font-size: 1em;
+                line-height: 1.9;
+            }
+
+            .music-player {
+                bottom: 20px;
+                right: 20px;
+                padding: 12px 15px;
+            }
+
+            .music-title {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Kisah Kita</h1>
+
+    <p>
+        Kisah ini dimulai di masa PKL.  
+        Saat itu kita berada di tempat yang berbeda, untungnya tidak sampai di luar kota.
+        Mungkin terlihat sederhana, tapi di situlah semuanya bermula.
+    </p>
+
+    <p>
+        Hari itu aku sudah memantapkan hati.  
+        Dengan bantuan orang sekitar, aku meminta diantar ke tempat bunga.
+        Tanganku sedikit gemetar saat memilihnya, tapi hatiku sudah yakin:
+        bunga ini untuk kamu.
+    </p>
+
+    <p>
+        Setelah itu aku menuju ke tempat PKL kamu.  
+        Jantungku berdebar tidak karuan.  
+        Dengan bunga di tanganku, suara yang sedikit bergetar, aku berkata:
+        <span class="highlight">“Mau kah kamu jadi pacarku?”</span>
+    </p>
+
+    <p>
+        Kamu menjawab <span class="highlight">“engga”</span>.  
+        Saat itu dunia rasanya runtuh, aku langsung down.
+        Tapi beberapa detik kemudian aku mendengar kelanjutannya…
+    </p>
+
+    <p>
+        Ternyata maksudmu <span class="highlight">engga akan nolak</span>.  
+        Dan di situlah, perasaan bahagia yang luar biasa langsung muncul.
+        Rasanya seperti beban besar yang tiba-tiba menghilang,
+        digantikan senyum yang nggak bisa aku sembunyikan.
+    </p>
+
+    <p>
+        Setelah momen itu, hujan turun rintik-rintik sebentar,
+    lalu perlahan berhenti.  
+    Kita berjalan pulang sambil berpegangan tangan,
+    menuju ke tempat angkot.
+    </p>
+    <p>
+        Tidak deras, tidak lama,
+        tapi cukup untuk membuat momen itu terasa berbeda.
+        Langkah kita pelan, tangan saling menggenggam,
+        dan rasanya dunia sedang baik-baik saja.
+    </p>
+
+    <p>
+        Dan sampai sekarang, momen itu selalu aku ingat.  
+        Hujan, bunga, tangan yang gemetar,
+        dan satu jawaban yang mengubah segalanya.
+    </p>
+
+    <p>
+        Sehari setelah itu, perasaanku benar-benar bahagia.
+        Setiap notifikasi darimu selalu bikin senyum sendiri.
+        Hal kecil pun terasa spesial,
+        seolah hari-hariku penuh warna hanya karena kamu.
+    </p>
+    
+    <p>
+        Tapi entah sejak kapan,
+        kebahagiaan itu diuji.
+        Perkelahian pertama kita pun dimulai.
+        Aku bahkan sudah lupa apa yang sebenarnya kita perdebatkan,
+        yang aku ingat hanya satu hal:
+        kamu meminta untuk mengakhiri semuanya.
+    </p>
+    
+    <p>
+        Saat itu, baru satu hari sejak aku menyatakan perasaan.
+        Rasanya campur aduk,
+        tapi aku memilih untuk menerima keputusanmu.
+        Bukan karena aku ingin,
+        tapi karena aku menghargai perasaanmu.
+    </p>
+    
+    <p>
+        Untungnya, kata-kata itu tidak benar-benar menjadi akhir.
+        Kamu menariknya kembali.
+        Dan sejak saat itu aku sadar,
+        bahwa hubungan ini tidak selalu mudah,
+        tapi selalu layak untuk diperjuangkan.
+    </p>
+    <p>
+        Di masa <span class="highlight">PKL</span> itu, hampir selalu tentang 
+        <span class="highlight">aku dan kamu</span>.
+        Aku sering datang ke <span class="highlight">tempat PKL kamu</span>,
+        menjemputmu,
+        lalu mengajakmu pergi sekadar untuk 
+        <span class="highlight">main bersama</span>.
+    </p>
+    
+    <p>
+        Masa itu terasa <span class="highlight">sangat romantis</span>.
+        <span class="highlight">Sederhana</span>, tanpa rencana besar,
+        tapi penuh <span class="highlight">tawa</span> dan 
+        <span class="highlight">kebersamaan</span>.
+        Setiap pertemuan selalu terasa 
+        <span class="highlight">singkat</span>,
+        seolah waktu sengaja berjalan lebih cepat saat 
+        <span class="highlight">kita bersama</span>.
+    </p>
+    
+    <p>
+        Ada satu momen yang selalu aku 
+        <span class="highlight">ingat</span>.
+        Kita <span class="highlight">merakit lego</span> bersama,
+        tapi legonya 
+        <span class="highlight">tidak pernah benar-benar jadi</span>.
+        Kita malah lebih banyak 
+        <span class="highlight">bercanda</span>
+        daripada fokus menyusunnya.
+    </p>
+    
+    <p>
+        Di sela-sela itu,
+        kamu <span class="highlight">mengajariku</span> bahasa 
+        <span class="highlight">Sunda lemes</span>.
+        Aku mengangguk-angguk,
+        padahal sebenarnya 
+        <span class="highlight">tidak paham artinya</span>.
+        Kamu <span class="highlight">tertawa</span>,
+        dan aku hanya ikut 
+        <span class="highlight">tertawa</span>
+        tanpa benar-benar mengerti.
+    </p>
+    
+    <p>
+        Karena lego itu 
+        <span class="highlight">belum selesai</span>,
+        akhirnya aku melanjutkan 
+        <span class="highlight">merakitnya di rumah</span>.
+        Tapi rasanya 
+        <span class="highlight">berbeda</span>.
+        Ada bagian yang terasa 
+        <span class="highlight">kosong</span>,
+        karena 
+        <span class="highlight">tidak ada kamu di sampingku</span>.
+    </p>
+    
+    <p class="highlight">
+        Itulah awal kisah kita — sederhana.
+    </p>
+    <p>
+        Masa <span class="highlight">PKL sudah selesai</span>,
+        dan kita kembali ke <span class="highlight">sekolah</span>.
+        Jujur saja,
+        sejak saat itu aku sering melihat
+        <span class="highlight">rutinitasmu dari kejauhan</span>,
+        diam-diam, tanpa kamu sadari.
+    </p>
+    
+    <p>
+        Aku <span class="highlight">tidak ingin bertemu langsung</span>.
+        Rasanya <span class="highlight">malu</span>.
+        Penampilanku sudah berbeda dari jaman PKL,
+        saat itu <span class="highlight">rambutku agak sedikit panjang</span>,
+        sedangkan di sekolah aku harus
+        <span class="highlight">mengikuti peraturan</span>
+        yang membuatku
+        <span class="highlight">tidak percaya diri</span>.
+    </p>
+    
+    <p>
+        Meski begitu,
+        aku tetap <span class="highlight">mengetahui rutinitasmu</span>.
+        Di pagi hari,
+        kamu biasanya <span class="highlight">sarapan timbel</span>.
+        Saat <span class="highlight">jam istirahat pertama</span>,
+        kamu <span class="highlight">jarang ke kantin</span>.
+    </p>
+    
+    <p>
+        Tapi saat <span class="highlight">waktu dzuhur</span>,
+        giliran kamu yang <span class="highlight">ke kantin</span>.
+        Meski begitu,
+        kamu juga <span class="highlight">tidak selalu</span> ke sana,
+        karena kamu lebih sering
+        <span class="highlight">memilih kantin yang banyak jajanan pedasnya</span>.
+    </p>
+    
+  <p>
+    kita tetap <span class="highlight">pernah jalan bareng lagi</span>.
+    Biasanya <span class="highlight">pulang sekolah</span>,
+    kita <span class="highlight">nongkrong di samping sekolah</span>,
+    duduk bareng sambil
+    <span class="highlight">ngobrol-ngobrol nggak jelas</span>.
+</p>
+<p>
+    Obrolannya ringan,
+    kadang penting,
+    kadang juga
+    <span class="highlight">nggak ada intinya sama sekali</span>.
+    Tapi justru di situ rasanya nyaman,
+    karena kita cuma
+    <span class="highlight">jadi diri sendiri</span>.
+</p>
+
+<p>
+    Ada satu <span class="highlight">momen kecil</span>
+    yang sampai sekarang masih aku ingat.
+    Kita <span class="highlight">menempelkan sidik jari</span>
+    ke sebuah
+    <span class="highlight">gantungan kunci</span>.
+</p>
+
+<p>
+    Kelihatannya sepele,
+    tapi saat itu terasa
+    <span class="highlight">spesial</span>.
+    Seolah tanpa sadar,
+    kita sedang
+    <span class="highlight">menyimpan kenangan</span>
+    dalam bentuk yang sederhana.
+</p>
+<p>
+    Sekarang,
+    aku <span class="highlight">rindu</span>
+    ada di momen-momen itu.
+    Momen yang
+    <span class="highlight">sederhana</span>,
+    tapi terasa
+    <span class="highlight">utuh</span>.
+</p>
+
+<p>
+    Kini kita sudah
+    <span class="highlight">lulus sekolah</span>
+    dan memiliki
+    <span class="highlight">kesibukan masing-masing</span>.
+    Dunia bergerak maju,
+    tapi ada bagian kecil dariku
+    yang masih
+    <span class="highlight">tertinggal di sana</span>.
+</p>
+
+<p>
+    Jujur saja,
+    aku <span class="highlight">benci</span>
+    saat aku
+    <span class="highlight">tidak bisa bertemu kamu</span>
+    dalam waktu yang lama.
+    Itulah sebabnya,
+    di awal-awal aku
+    <span class="highlight">bekerja</span>,
+    aku selalu
+    <span class="highlight">berusaha datang ke rumahmu</span>.
+</p>
+
+<p>
+    Bukan karena apa-apa,
+    aku hanya
+    <span class="highlight">ingin bertemu kamu</span>.
+</p>
+
+<p>
+    Dan sekarang,
+    hubungan ini
+    <span class="highlight">dijeda olehmu</span>.
+    Aku
+    <span class="highlight">menghargai keputusanmu</span>.
+</p>
+
+<p>
+    Mungkin bukan akhir,
+    mungkin hanya
+    <span class="highlight">jeda</span>.
+    Dan di jeda ini,
+    aku tetap
+    <span class="highlight">menyimpan rasa</span>,
+    tanpa memaksa,
+    tanpa menuntut,
+    hanya
+    <span class="highlight">menunggu dengan tenang</span>.
+</p>
+
+
+    <a href="index.html" class="back">← Kembali</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Kamu, yang Masih Aku Tunggu</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color:#eee;
+    height:100vh;
+    overflow:hidden;
+    position:relative;
+}
+
+.overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.3);
+    z-index:-1;
+}
+
+#novel{
+    position:relative;
+    width:100%;
+    height:100vh;
+    cursor:pointer;
+}
+
+.slide{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px 25px;
+    opacity:0;
+    transform:translateY(40px) scale(0.95);
+    transition:all .9s cubic-bezier(0.4, 0, 0.2, 1);
+    filter:blur(5px);
+}
+
+.slide.active{
+    opacity:1;
+    transform:translateY(0) scale(1);
+    filter:blur(0);
+}
+
+.slide.exit{
+    opacity:0;
+    transform:translateY(-40px) scale(0.95);
+    filter:blur(5px);
+}
+
+.cover{
+    width:220px;
+    height:300px;
+    object-fit:cover;
+    border-radius:12px;
+    margin-bottom:25px;
+    opacity:.9;
+    box-shadow:0 20px 60px rgba(0,0,0,.5);
+    animation:coverGlow 3s ease-in-out infinite;
+}
+
+@keyframes coverGlow{
+    0%, 100%{box-shadow:0 20px 60px rgba(0,0,0,.5);}
+    50%{box-shadow:0 20px 60px rgba(255,179,179,.3);}
+}
+
+h1{
+    font-size:42px;
+    letter-spacing:2px;
+    margin-bottom:10px;
+    animation:titleFade 2s ease-out;
+}
+
+@keyframes titleFade{
+    from{opacity:0; transform:translateY(-20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.subtitle{
+    color:#aaa;
+    font-size:15px;
+    line-height:1.6;
+}
+
+p{
+    max-width:700px;
+    line-height:1.9;
+    font-size:16px;
+}
+
+.highlight{
+    color:#ffb3b3;
+}
+
+.center{
+    font-style:italic;
+    color:#ccc;
+}
+
+.tap{
+    margin-top:40px;
+    font-size:14px;
+    color:#aaa;
+    letter-spacing:1px;
+    animation:pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse{
+    0%, 100%{opacity:.5;}
+    50%{opacity:1;}
+}
+
+footer{
+    font-size:14px;
+    color:#888;
+    line-height:1.8;
+}
+
+/* Floating particles */
+.particle{
+    position:fixed;
+    width:4px;
+    height:4px;
+    background:rgba(255,255,255,.3);
+    border-radius:50%;
+    pointer-events:none;
+    animation:float 8s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%, 100%{transform:translateY(0) translateX(0);}
+    25%{transform:translateY(-20px) translateX(10px);}
+    50%{transform:translateY(-40px) translateX(-10px);}
+    75%{transform:translateY(-20px) translateX(5px);}
+}
+
+/* Rain effect */
+.rain{
+    position:fixed;
+    top:-10px;
+    width:2px;
+    height:20px;
+    background:rgba(255,255,255,.25);
+    animation:fall 2s linear;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(100vh);
+    }
+}
+
+/* Heart float animation */
+@keyframes heartFloat{
+    to{transform:translateY(-100px);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+<div class="overlay"></div>
+
+<div id="novel">
+
+    <div class="slide active">
+        <img class="cover" src="Image/Sopi.jpg" alt="Cover">
+        <h1>SOPI SEPTIANI</h1>
+        <div class="subtitle">
+            kepada kamu yang cantik,<br>
+            yang memilih untuk berhenti sejenak
+        </div>
+        <div class="tap">ketuk layar untuk melanjutkan ›</div>
+    </div>
+
+    <div class="slide">
+        <p>
+            Hubungan ini sudah berjalan hampir dua tahun.<br>
+            Kita saling kenal dari kelas gabungan kala itu.<br>
+            Mungkin hanya sebuah kebetulan,<br>
+            tapi aku beruntung bisa mengenalmu dari sana.
+        </p>
+    </div>
+
+    <div class="slide">
+        <p>
+            Dulu, aku merasa hubungan kita indah.<br>
+            Sederhana, tapi cukup.<br>
+            Kita tertawa tanpa banyak alasan,<br>
+            dan pulang dengan perasaan tenang.
+        </p>
+    </div>
+
+    <div class="slide">
+        <p>
+            Sampai akhirnya kesibukanmu bertambah,<br>
+            lingkunganmu berubah,<br>
+            dan kamu mulai berpikir<br>
+            tentang laki-laki seperti apa yang pantas untukmu.
+        </p>
+    </div>
+
+    <div class="slide">
+        <p>
+            Kamu bilang aku sering menyakitimu.<br>
+            Kamu bilang aku belum dewasa.<br>
+            Kamu bilang bersamaku terasa ribet.
+        </p>
+    </div>
+
+    <div class="slide">
+        <p>
+            Mungkin benar aku tidak selalu sempurna.<br>
+            Mungkin aku pernah membuatmu lelah.<br>
+            Tapi rasanya berat menerima<br>
+            bahwa hubungan ini harus diberi jeda<br>
+            hanya karena kata <i>"ribet".</i>
+        </p>
+    </div>
+
+    <div class="slide">
+        <p class="center">
+            Sedih, iya.<br>
+            Tapi aku tetap berusaha mengerti.
+        </p>
+    </div>
+
+    <div class="slide">
+        <p>
+            Katamu ini hanya <b>break</b>, bukan akhir.<br>
+            Tapi sejak itu,<br>
+            semuanya terasa lebih sunyi.
+        </p>
+    </div>
+
+    <div class="slide">
+        <p>
+            Kamu bilang kamu butuh waktu.<br>
+            Kamu berpikir terlalu jauh,<br>
+            sampai merasa<br>
+            <i>aku mungkin tidak layak untukmu.</i>
+        </p>
+    </div>
+
+    <div class="slide">
+        <p class="highlight">
+            Aku sudah keluar dari akun Instagram-mu.<br>
+            Aku tidak akan masuk lagi.<br>
+            Meski mungkin aku bisa,<br>
+            aku memilih untuk tidak.
+        </p>
+    </div>
+
+    <div class="slide">
+        <p>
+            Silakan ganti password,<br>
+            ganti apa pun yang perlu.<br>
+            Ini bukan soal kemampuan,<br>
+            tapi soal menghargai kepercayaanmu.
+        </p>
+    </div>
+
+    <div class="slide">
+        <p>
+            Kamu menyuruhku mencari perempuan lain.<br>
+            Tapi aku tidak seperti itu.<br>
+            Kalau hatiku masih di kamu,<br>
+            aku tidak akan berpura-pura kuat.
+        </p>
+    </div>
+
+    <div class="slide">
+        <p class="center">
+            Kalau ini benar-benar hanya jeda,<br>
+            aku akan menunggu.<br>
+            Tanpa memaksa.<br>
+            Tanpa menyakiti.
+        </p>
+    </div>
+
+    <div class="slide">
+        <footer>
+            Aku di sini.<br>
+            Tidak ke mana-mana.
+        </footer>
+    </div>
+
+</div>
+
+<script>
+const slides = document.querySelectorAll(".slide");
+let index = 0;
+let canClick = true;
+
+// Progress indicator
+const progress = document.createElement("div");
+progress.style.cssText = "position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#ffb3b3,#ff6b9d);width:0;transition:width .5s ease;z-index:1000;";
+document.body.appendChild(progress);
+
+// Slide counter
+const counter = document.createElement("div");
+counter.style.cssText = "position:fixed;bottom:30px;right:30px;font-size:12px;color:#888;letter-spacing:1px;z-index:1000;";
+counter.textContent = `1 / ${slides.length}`;
+document.body.appendChild(counter);
+
+// Music toggle button
+const musicBtn = document.createElement("button");
+musicBtn.innerHTML = "🎵";
+musicBtn.style.cssText = "position:fixed;top:30px;right:30px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.2);color:#fff;width:50px;height:50px;border-radius:50%;cursor:pointer;font-size:20px;transition:all .3s;backdrop-filter:blur(10px);z-index:1000;";
+musicBtn.onmouseenter = () => musicBtn.style.transform = "scale(1.1)";
+musicBtn.onmouseleave = () => musicBtn.style.transform = "scale(1)";
+document.body.appendChild(musicBtn);
+
+// Background music (optional)
+const bgMusic = new Audio("music/lagu.mp3");
+bgMusic.loop = true;
+bgMusic.volume = 0.35;
+let musicPlaying = false;
+
+// Coba autoplay saat halaman dibuka
+window.addEventListener("load", () => {
+    bgMusic.play().then(() => {
+        musicPlaying = true;
+        musicBtn.innerHTML = "🔇";
+    }).catch(() => {
+        // kalau diblok, tunggu interaksi pertama
+        console.log("Autoplay diblok, nunggu interaksi pertama");
+    });
+});
+
+// Paksa play di interaksi pertama APAPUN
+const forcePlay = () => {
+    if (!musicPlaying) {
+        bgMusic.play().then(() => {
+            musicPlaying = true;
+            musicBtn.innerHTML = "🔇";
+        }).catch(()=>{});
+    }
+    document.removeEventListener("click", forcePlay);
+    document.removeEventListener("keydown", forcePlay);
+    document.removeEventListener("touchstart", forcePlay);
+};
+
+document.addEventListener("click", forcePlay);
+document.addEventListener("keydown", forcePlay);
+document.addEventListener("touchstart", forcePlay);
+
+
+musicBtn.onclick = (e) => {
+    e.stopPropagation();
+    if(!musicPlaying){
+        bgMusic.play().catch(()=>{});
+        musicBtn.innerHTML = "🔇";
+        musicPlaying = true;
+    } else {
+        bgMusic.pause();
+        musicBtn.innerHTML = "🎵";
+        musicPlaying = false;
+    }
+};
+
+// Navigation function
+function navigateSlide(direction = 1) {
+    if(!canClick) return;
+    
+    if(direction > 0 && index < slides.length - 1){
+        canClick = false;
+        slides[index].classList.add("exit");
+        slides[index].classList.remove("active");
+        
+        index++;
+        progress.style.width = ((index + 1) / slides.length * 100) + "%";
+        counter.textContent = `${index + 1} / ${slides.length}`;
+        
+        setTimeout(() => {
+            slides[index].classList.add("active");
+            canClick = true;
+        }, 300);
+    } else if(direction < 0 && index > 0){
+        canClick = false;
+        slides[index].classList.remove("active");
+        
+        index--;
+        progress.style.width = ((index + 1) / slides.length * 100) + "%";
+        counter.textContent = `${index + 1} / ${slides.length}`;
+        
+        setTimeout(() => {
+            slides[index - 1]?.classList.remove("exit");
+            slides[index].classList.add("active");
+            canClick = true;
+        }, 300);
+    }
+}
+
+// Click navigation
+document.addEventListener("click", (e) => {
+    if(e.target === musicBtn) return;
+    const screenWidth = window.innerWidth;
+    if(e.clientX < screenWidth / 3){
+        navigateSlide(-1);
+    } else {
+        navigateSlide(1);
+    }
+    
+    // Heart effect on click
+    createHeart(e.clientX, e.clientY);
+});
+
+// Keyboard navigation
+document.addEventListener("keydown", (e) => {
+    if(e.key === "ArrowRight" || e.key === " "){
+        e.preventDefault();
+        navigateSlide(1);
+    } else if(e.key === "ArrowLeft"){
+        e.preventDefault();
+        navigateSlide(-1);
+    }
+});
+
+// Heart effect
+function createHeart(x, y){
+    const heart = document.createElement("div");
+    heart.textContent = "♥";
+    heart.style.cssText = `position:fixed;left:${x}px;top:${y}px;color:#ffb3b3;font-size:20px;pointer-events:none;animation:heartFloat 1.5s ease-out forwards;z-index:999;`;
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 1500);
+}
+
+// Floating particles
+for(let i = 0; i < 15; i++){
+    const particle = document.createElement("div");
+    particle.className = "particle";
+    particle.style.left = Math.random() * 100 + "%";
+    particle.style.top = Math.random() * 100 + "%";
+    particle.style.animationDelay = Math.random() * 8 + "s";
+    document.body.appendChild(particle);
+}
+
+// Rain effect
+setInterval(()=>{
+    const drop=document.createElement("div");
+    drop.className="rain";
+    drop.style.left=Math.random()*window.innerWidth+"px";
+    drop.style.animationDuration = (Math.random() * 1 + 1.5) + "s";
+    document.body.appendChild(drop);
+    setTimeout(()=>drop.remove(),3000);
+},160);
+
+// Initial progress
+progress.style.width = (1 / slides.length * 100) + "%";
+</script>
+
+</body>
+</html>

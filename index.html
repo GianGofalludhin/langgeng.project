@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Langgeng Project</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Great+Vibes&family=Dancing+Script:wght@700&display=swap');
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #fff;
+            text-align: center;
+        }
+
+        /* ===== FLOATING HAMBURGER ===== */
+        .hamburger {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 50%;
+            cursor: pointer;
+            user-select: none;
+            z-index: 1001;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .hamburger:hover {
+            transform: scale(1.1);
+            background: rgba(79, 195, 247, 0.6);
+        }
+
+        .hamburger span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background: #fff;
+            border-radius: 3px;
+            transition: 0.3s;
+        }
+
+        .hamburger.active {
+            background: rgba(79, 195, 247, 0.8);
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            z-index: 998;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* ===== CHAT STYLE MENU ===== */
+        .menu {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            width: 200px;
+            background: rgba(15, 32, 39, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px) scale(0.95);
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            overflow: hidden;
+        }
+
+        .menu.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .menu a {
+            display: block;
+            padding: 15px 20px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .menu a:last-child {
+            border-bottom: none;
+        }
+
+        .menu a:hover {
+            background: rgba(79, 195, 247, 0.2);
+            padding-left: 25px;
+        }
+
+        header {
+            padding: 80px 20px 60px;
+        }
+
+        header h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            font-weight: 400;
+            background: linear-gradient(45deg, #ff6b9d, #ffc3d5, #ff8fab, #ffb3c6);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease infinite, fadeInDown 1s ease, floatText 3s ease-in-out infinite;
+            letter-spacing: 3px;
+            text-shadow: 0 0 40px rgba(255, 107, 157, 0.6);
+            margin-bottom: 10px;
+            filter: drop-shadow(0 5px 15px rgba(255, 107, 157, 0.4));
+        }
+
+        @keyframes floatText {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        header p {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.3rem;
+            font-weight: 700;
+            opacity: 0.95;
+            color: #ffc3d5;
+            animation: fadeInUp 1s ease 0.3s backwards;
+            text-shadow: 0 2px 10px rgba(255, 107, 157, 0.3);
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .counter {
+            margin: 40px auto;
+            padding: 30px;
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            animation: scaleIn 0.8s ease;
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .time {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .box {
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .box:hover {
+            transform: translateY(-5px);
+        }
+
+        .box span {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .gallery {
+            padding: 60px 20px;
+        }
+
+        .photos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .photos img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 15px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .photos img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        /* ===== MUSIC BUTTON ===== */
+        .music-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(10px);
+            padding: 15px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 24px;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .music-btn:hover {
+            transform: scale(1.1);
+            background: rgba(79, 195, 247, 0.6);
+        }
+
+        .music-btn.playing {
+            animation: spin 3s linear infinite;
+            background: rgba(79, 195, 247, 0.6);
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 5px 20px rgba(79, 195, 247, 0.3);
+            }
+            50% {
+                box-shadow: 0 5px 30px rgba(79, 195, 247, 0.6);
+            }
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        footer {
+            padding: 30px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 3rem;
+            }
+
+            header p {
+                font-size: 1.1rem;
+            }
+
+            .time {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .box span {
+                font-size: 1.5rem;
+            }
+
+            .photos {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+
+            .photos img {
+                height: 200px;
+            }
+
+            .menu {
+                width: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- FLOATING HAMBURGER -->
+<div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<!-- CHAT STYLE MENU -->
+<div class="menu" id="menu">
+    <a href="index.html">🏠 Beranda</a>
+    <a href="fitur1.html">💌 Surat Untuk Kamu</a>
+    <a href="fitur2.html">📖 Cerita Kita</a>
+</div>
+
+<header>
+    <h1>Langgeng Project</h1>
+    <p>tentang kita, yang masih diperjuangkan</p>
+</header>
+
+<section class="counter">
+    <h2>⏳ Waktu Bersama</h2>
+    <div class="time">
+        <div class="box"><span id="days">0</span>Hari</div>
+        <div class="box"><span id="hours">0</span>Jam</div>
+        <div class="box"><span id="minutes">0</span>Menit</div>
+        <div class="box"><span id="seconds">0</span>Detik</div>
+    </div>
+</section>
+
+<section class="gallery">
+    <h2>📸 Galeri Kita</h2>
+    <div class="photos">
+        <img src="Image/1.jpg" alt="Foto 1">
+        <img src="Image/2.jpg" alt="Foto 2">
+        <img src="Image/3.jpg" alt="Foto 3">
+        <img src="Image/4.jpg" alt="Foto 4">
+    </div>
+</section>
+
+<footer>
+    gyngfldhn
+</footer>
+
+<!-- MUSIC -->
+<audio id="music" loop preload="auto">
+    <source src="music/lagu2.mp3" type="audio/mpeg">
+</audio>
+
+
+
+<div class="music-btn" onclick="toggleMusic()">🎵</div>
+
+<script>
+    // COUNTER
+    const startDate = new Date("2024-06-07T00:00:00");
+
+    function updateCounter() {
+        const now = new Date();
+        const diff = now - startDate;
+        document.getElementById("days").innerText = Math.floor(diff / (1000*60*60*24));
+        document.getElementById("hours").innerText = Math.floor(diff / (1000*60*60) % 24);
+        document.getElementById("minutes").innerText = Math.floor(diff / (1000*60) % 60);
+        document.getElementById("seconds").innerText = Math.floor(diff / 1000 % 60);
+    }
+    setInterval(updateCounter, 1000);
+    updateCounter();
+
+    // MENU
+    function toggleMenu() {
+        const menu = document.getElementById("menu");
+        const overlay = document.getElementById("overlay");
+        const hamburger = document.getElementById("hamburger");
+        
+        menu.classList.toggle("active");
+        overlay.classList.toggle("active");
+        hamburger.classList.toggle("active");
+    }
+
+    // MUSIC
+    const music = document.getElementById("music");
+
+// coba play pas halaman load
+window.addEventListener("load", () => {
+    music.volume = 0.35;
+    music.play().catch(() => {
+        console.log("Autoplay diblok, nunggu interaksi pertama");
+    });
+});
+
+// paksa play di sentuhan / klik pertama
+const firstInteraction = () => {
+    music.play().catch(()=>{});
+    document.removeEventListener("click", firstInteraction);
+    document.removeEventListener("touchstart", firstInteraction);
+    document.removeEventListener("keydown", firstInteraction);
+};
+
+document.addEventListener("click", firstInteraction);
+document.addEventListener("touchstart", firstInteraction);
+document.addEventListener("keydown", firstInteraction);
+
+music.volume = 0.35;
+
+// autoplay attempt
+window.addEventListener("load", () => {
+    music.play().catch(() => {
+        console.log("Autoplay diblok, nunggu interaksi");
+    });
+});
+
+// play di klik pertama DIMANA SAJA
+document.addEventListener("click", () => {
+    if (music.paused) {
+        music.play();
+    }
+}, { once: true });
+
+
+</script>
+
+</body>
+</html>
